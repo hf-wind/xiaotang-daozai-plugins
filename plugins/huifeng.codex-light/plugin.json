@@ -1,0 +1,76 @@
+{
+  "id": "huifeng.codex-light",
+  "name": "Codex 红绿灯",
+  "titleAccent": "红绿灯",
+  "author": "huifeng",
+  "version": "1.0.0",
+  "api": 1,
+  "runtime": "js",
+  "entry": "main.js",
+  "cover": "cover.png",
+  "owner": "status",
+  "refreshSeconds": 5,
+  "dataVersion": 1,
+  "permissions": {
+    "source.read": "loopback"
+  },
+  "loopbackDefaultUrl": "http://127.0.0.1:17368/v1/status",
+  "capabilities": [
+    "status.page",
+    "status.canvas",
+    "island.pinned",
+    "notice",
+    "timer",
+    "storage",
+    "settings"
+  ],
+  "navigationIcon": {
+    "path": "M8 2 H16 L17 3 V21 L16 22 H8 L7 21 V3 Z M10 6 H14 V9 H10 Z M10 11 H14 V14 H10 Z M10 16 H14 V19 H10 Z",
+    "background": "#D97706"
+  },
+  "statusLayout": {
+    "components": [{ "type": "canvas" }],
+    "style": {
+      "accent": "#E0A526",
+      "density": "comfortable",
+      "surface": "card",
+      "emphasis": "normal"
+    }
+  },
+  "settings": [
+    {
+      "key": "light_style",
+      "label": "灯光样式",
+      "type": "choice",
+      "default": "multi",
+      "choices": [
+        { "value": "multi", "label": "四灯：等待 / 干活 / 验收 / 异常" },
+        { "value": "single", "label": "单灯：只亮当前状态" }
+      ]
+    },
+    {
+      "key": "notify_waiting",
+      "label": "需要你确认时提醒",
+      "type": "switch",
+      "default": "true"
+    },
+    {
+      "key": "notify_done",
+      "label": "可以验收时提醒",
+      "type": "switch",
+      "default": "true"
+    },
+    {
+      "key": "notify_error",
+      "label": "任务出错时提醒",
+      "type": "switch",
+      "default": "true"
+    },
+    {
+      "key": "show_event",
+      "label": "显示最近一次状态说明",
+      "type": "switch",
+      "default": "true"
+    }
+  ]
+}
